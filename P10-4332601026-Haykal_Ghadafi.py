@@ -65,3 +65,31 @@ def menu_cek_integritas():
         else:
             print(f"PERINGATAN: {nama_berkas} telah berubah!")
 
+# Soal 3
+def muat_ports(nama_berkas):
+    ports = []
+    try:
+        with open(nama_berkas, "r") as f:
+            for baris in f:
+                teks = baris.strip()
+                if teks:
+                    ports.append(int(teks))
+    except FileNotFoundError:
+        print(f"{nama_berkas} tidak ada, mulai dengan data kosong.")
+    return ports
+
+def menu_cek_port(ports):
+    if not ports:
+        print("Belum ada port untuk dicek.")
+        return
+
+    for p in ports:
+        if p in PORT_BAHAYA:
+            print(p, "berisiko")
+        else:
+            print(p, "aman")
+
+def menu_hash():
+    teks = input("Teks: ")
+    hasil = hashlib.sha256(teks.encode()).hexdigest()[:16]
+    print(hasil)
